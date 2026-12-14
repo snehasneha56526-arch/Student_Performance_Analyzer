@@ -1,0 +1,97 @@
+{
+    "total_students": 500,
+    "overall_average": 60.23,
+    "pass_percentage": 77.8,
+    "grade_distribution": {
+        "D": 173,
+        "C": 166,
+        "B": 78,
+        "E": 69,
+        "F": 8,
+        "A": 6
+    },
+    "statistics_of_average": {
+        "mean": 60.23,
+        "median": 59.9,
+        "mode": 59.8,
+        "variance": 95.08,
+        "std": 9.75,
+        "p25": 53.55,
+        "p50": 59.9,
+        "p75": 67.4,
+        "p90": 73.02
+    },
+    "department_average": {
+        "CS": 59.51,
+        "Commerce": 59.19,
+        "ECE": 61.72,
+        "IT": 59.37,
+        "Mechanical": 61.83
+    },
+    "subject_average": {
+        "Math": 57.36,
+        "Python": 62.78,
+        "Statistics": 55.72,
+        "DBMS": 61.05,
+        "English": 64.24
+    },
+    "top_3_students": [
+        {
+            "Student_ID": "S1368",
+            "Name": "Praveen Krishnan",
+            "Average": 87.2
+        },
+        {
+            "Student_ID": "S1490",
+            "Name": "Meena Krishnan",
+            "Average": 85.8
+        },
+        {
+            "Student_ID": "S1157",
+            "Name": "Manoj Murugan",
+            "Average": 82.4
+        }
+    ],
+    "insights": {
+        "attendance_vs_marks": {
+            "correlation": 0.427,
+            "avg_when_attendance_below_65": 52.09,
+            "avg_when_attendance_85_plus": 64.98
+        },
+        "study_hours_vs_marks_correlation": 0.809,
+        "best_department": {
+            "name": "Mechanical",
+            "average": 61.83,
+            "all": {
+                "CS": 59.51,
+                "Commerce": 59.19,
+                "ECE": 61.72,
+                "IT": 59.37,
+                "Mechanical": 61.83
+            }
+        },
+        "weakest_subject": {
+            "name": "Statistics",
+            "average": 55.72,
+            "strongest": "English",
+            "all": {
+                "Math": 57.36,
+                "Python": 62.78,
+                "Statistics": 55.72,
+                "DBMS": 61.05,
+                "English": 64.24
+            }
+        },
+        "internet_access_effect": {
+            "with_internet": 60.87,
+            "without_internet": 57.23,
+            "difference": 3.64
+        },
+        "at_risk": {
+            "count": 49,
+            "percent": 9.8,
+            "low_average": 8,
+            "low_attendance": 46
+        }
+    }
+}

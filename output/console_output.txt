@@ -1,0 +1,279 @@
+=== Part 1: Python core demo ===
+Subjects (tuple): ('Math', 'Python', 'Statistics', 'DBMS', 'English') | first: Math
+Departments (set): {'IT', 'Commerce', 'ECE', 'CS'}
+
+String methods on names:
+  '  divya murugan ' -> 'Divya Murugan' | first=Divya last=Murugan initials=DM
+  'MEENA nathan' -> 'Meena Nathan' | first=Meena last=Nathan initials=MN
+  'rahul  selvam' -> 'Rahul  Selvam' | first=Rahul last=Selvam initials=RS
+  ' suresh pillai' -> 'Suresh Pillai' | first=Suresh last=Pillai initials=SP
+  'janani krishnan ' -> 'Janani Krishnan' | first=Janani last=Krishnan initials=JK
+
+{ID: total}      : {'S1001': 362, 'S1002': 299, 'S1003': 325, 'S1004': 272, 'S1005': 448}
+Math > 75         : ['Janani Krishnan']
+Unique departments: {'IT', 'Commerce', 'ECE', 'CS'}
+All marks > 75    : [79, 81, 88, 91, 85, 90, 94]
+=== Part 2: Functions and OOP demo ===
+calculate_grade(72)                -> B
+calculate_grade(45, pass_mark=50)  -> F
+calculate_grade(marks=91)          -> A+
+average(70, 80, 90)                -> 80.0
+
+lambda + map  : add 5 grace marks -> [40, 53, 67, 82, 96]
+lambda + filter: marks >= 40      -> [48, 62, 77, 91]
+
+Polymorphism - same method, different behaviour:
+   S1     Asha  Raman          CS         Avg= 57.0 Grade=D  -> Keep working
+   S2     Ravi Kumar           IT         Avg= 90.0 Grade=A+ -> Excellent! Topper
+
+======================================================================
+PART 3 - Loading data
+======================================================================
+[OK] Loaded 510 rows and 16 columns from student_performance.csv
+[INFO] Finished reading attempt for student_performance.csv
+[OK] Loaded 5 rows and 3 columns from department_info.csv
+[INFO] Finished reading attempt for department_info.csv
+
+======================================================================
+PART 5 - Exploring RAW data
+======================================================================
+
+--- head ---
+  Student_ID             Name  Gender  ...  DBMS English   Exam_Date
+0      S1017    Divya Murugan  Female  ...  75.0    79.0  12-11-2025
+1      S1081     Meena Nathan  Female  ...  54.0    75.0  07-11-2025
+2      S1186     Rahul Selvam    Male  ...  58.0    81.0  10-11-2025
+3      S1328    Suresh Pillai    Male  ...  55.0    63.0  06-11-2025
+4      S1420  Janani Krishnan  Female  ...  43.0    43.0  05-11-2025
+
+[5 rows x 16 columns]
+
+--- tail ---
+    Student_ID           Name  Gender  ...  DBMS English   Exam_Date
+505      S1441  Deepa Murugan  Female  ...  47.0    58.0  11-11-2025
+506      S1132     Deepa Iyer  Female  ...  44.0    70.0  09-11-2025
+507      S1250    Gokul Raman    Male  ...  63.0    49.0  06-11-2025
+508      S1153   Keerthi Devi  Female  ...  73.0    67.0  14-11-2025
+509      S1363     Rahul Iyer    Male  ...  76.0    83.0  06-11-2025
+
+[5 rows x 16 columns]
+
+--- info ---
+<class 'pandas.DataFrame'>
+RangeIndex: 510 entries, 0 to 509
+Data columns (total 16 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   Student_ID            510 non-null    str    
+ 1   Name                  510 non-null    str    
+ 2   Gender                502 non-null    str    
+ 3   Department            510 non-null    str    
+ 4   Section               510 non-null    str    
+ 5   Attendance_Pct        490 non-null    float64
+ 6   Study_Hours_Per_Week  495 non-null    float64
+ 7   Internet_Access       510 non-null    str    
+ 8   Parental_Education    492 non-null    str    
+ 9   Extracurricular       510 non-null    str    
+ 10  Math                  495 non-null    float64
+ 11  Python                498 non-null    float64
+ 12  Statistics            510 non-null    float64
+ 13  DBMS                  510 non-null    float64
+ 14  English               500 non-null    float64
+ 15  Exam_Date             510 non-null    str    
+dtypes: float64(7), str(9)
+memory usage: 63.9 KB
+
+--- describe ---
+       Attendance_Pct  Study_Hours_Per_Week  ...    DBMS  English
+count          490.00                495.00  ...  510.00   500.00
+mean            79.34                 13.66  ...   60.88    64.15
+std             10.75                  8.38  ...   12.61    12.24
+min             46.40                 -4.00  ...   22.00    31.00
+25%             72.30                  9.50  ...   52.00    56.00
+50%             80.10                 13.20  ...   61.00    63.00
+75%             86.57                 16.70  ...   69.00    73.00
+max            100.00                 90.00  ...   94.00   100.00
+
+[8 rows x 7 columns]
+
+======================================================================
+PART 6 - EDA on raw data
+======================================================================
+
+Shape: (510, 16)
+
+Data types:
+ Student_ID                  str
+Name                        str
+Gender                      str
+Department                  str
+Section                     str
+Attendance_Pct          float64
+Study_Hours_Per_Week    float64
+Internet_Access             str
+Parental_Education          str
+Extracurricular             str
+Math                    float64
+Python                  float64
+Statistics              float64
+DBMS                    float64
+English                 float64
+Exam_Date                   str
+dtype: object
+
+Unique value counts:
+ Student_ID              500
+Name                    234
+Gender                    4
+Department                5
+Section                   3
+Attendance_Pct          258
+Study_Hours_Per_Week    183
+Internet_Access           2
+Parental_Education        4
+Extracurricular           5
+Math                     65
+Python                   61
+Statistics               70
+DBMS                     65
+English                  64
+Exam_Date                12
+dtype: int64
+
+Missing values BEFORE cleaning:
+ Gender                   8
+Attendance_Pct          20
+Study_Hours_Per_Week    15
+Parental_Education      18
+Math                    15
+Python                  12
+English                 10
+dtype: int64
+
+Outliers (IQR) in RAW data  {column: (low, high, count)}:
+   Attendance_Pct         (50.9, 108.0, 2)
+   Study_Hours_Per_Week   (-1.3, 27.5, 8)
+   Math                   (21.0, 93.0, 2)
+   Python                 (28.5, 96.5, 0)
+   Statistics             (20.4, 91.4, 8)
+   DBMS                   (26.5, 94.5, 1)
+   English                (30.5, 98.5, 1)
+[OK] Saved outlier box plots -> /home/claude/Student_Performance_Analyzer/output/outlier_boxplots.png
+
+======================================================================
+PART 5 - Cleaning
+======================================================================
+   duplicates_removed: 10
+   gender_missing_set_to_Unknown: 8
+   parental_education_missing_set_to_Unknown: 18
+   study_hours_outliers_fixed: 5
+   statistics_extreme_fixed: 2
+   numeric_missing_filled_with_median: {'Attendance_Pct': 20, 'Study_Hours_Per_Week': 20, 'Math': 15, 'Python': 12, 'Statistics': 2, 'English': 10}
+
+Missing values AFTER cleaning: none
+
+Top 10 students:
+ Student_ID             Name Department Section  Total  Average Grade
+     S1368 Praveen Krishnan Mechanical       A  436.0     87.2     A
+     S1490   Meena Krishnan         CS       B  429.0     85.8     A
+     S1157    Manoj Murugan         IT       A  412.0     82.4     A
+     S1297  Sowmya Krishnan         CS       C  406.0     81.2     A
+     S1049     Lakshmi Devi        ECE       B  405.0     81.0     A
+     S1204    Swetha Selvam         CS       C  400.0     80.0     A
+     S1310       Manoj Babu        ECE       A  398.0     79.6     B
+     S1298     Suresh Kumar Mechanical       B  398.0     79.6     B
+     S1075   Deepa Sundaram Mechanical       C  394.0     78.8     B
+     S1238   Karthik Selvam         CS       A  394.0     78.8     B
+
+Group by Department:
+             Students  Avg_Marks  Pass_Rate
+Department                                
+Mechanical        79      61.83      77.22
+ECE               94      61.72      87.23
+CS               159      59.51      72.96
+IT               119      59.37      75.63
+Commerce          49      59.19      81.63
+
+Group by Section:
+          Students  Avg_Marks  Pass_Rate
+Section                                
+C             171      60.70      78.95
+A             156      60.36      78.85
+B             173      59.65      75.72
+
+Group by Gender:
+          Students  Avg_Marks  Pass_Rate
+Gender                                 
+Male          253      60.86      78.26
+Female        239      59.69      78.66
+Unknown         8      56.50      37.50
+
+Grade counts:
+ Grade
+D    173
+C    166
+B     78
+E     69
+F      8
+A      6
+Name: count, dtype: int64
+
+Pass / Fail:
+ Result
+Pass    389
+Fail    111
+Name: count, dtype: int64
+
+=== Part 4: NumPy ===
+Shape: (500, 5) | Dimensions: 2
+Reshaped first 100 students -> (50, 10)
+Mean per subject (axis=0): {'Math': np.float64(57.4), 'Python': np.float64(62.8), 'Statistics': np.float64(55.7), 'DBMS': np.float64(61.0), 'English': np.float64(64.2)}
+Max per subject  (axis=0): {'Math': np.float64(96.0), 'Python': np.float64(94.0), 'Statistics': np.float64(100.0), 'DBMS': np.float64(94.0), 'English': np.float64(100.0)}
+Min per subject  (axis=0): {'Math': np.float64(12.0), 'Python': np.float64(32.0), 'Statistics': np.float64(19.0), 'DBMS': np.float64(22.0), 'English': np.float64(31.0)}
+Mean of first 3 students (axis=1): [72.4 59.8 65. ]
+Before grace (student 1): [70. 63. 75. 75. 79.] 
+After  grace (student 1): [75. 68. 80. 80. 84.]
+Highest mark after grace: 100.0 (capped at 100)
+
+======================================================================
+PART 6 - Statistics
+======================================================================
+Statistics of Average: {'mean': np.float64(60.23), 'median': np.float64(59.9), 'mode': np.float64(59.8), 'variance': np.float64(95.08), 'std': np.float64(9.75), 'p25': np.float64(53.55), 'p50': np.float64(59.9), 'p75': np.float64(67.4), 'p90': np.float64(73.02)}
+
+Correlation:
+                       Study_Hours_Per_Week  Attendance_Pct  Average
+Study_Hours_Per_Week                 1.000           0.067    0.809
+Attendance_Pct                       0.067           1.000    0.427
+Average                              0.809           0.427    1.000 
+
+Covariance:
+                       Study_Hours_Per_Week  Attendance_Pct  Average
+Study_Hours_Per_Week                 24.97            3.52    39.43
+Attendance_Pct                        3.52          110.17    43.75
+Average                              39.43           43.75    95.08
+
+Outliers (IQR) AFTER cleaning:
+   Study_Hours_Per_Week   (-0.4, 26.5, 2)
+   Average                (32.8, 88.2, 0)
+
+======================================================================
+PART 2 - OOP on real data (first 5 students)
+======================================================================
+S1017  Divya Murugan        CS         Avg= 72.4 Grade=B  -> Keep working
+S1081  Meena Nathan         ECE        Avg= 59.8 Grade=D  -> Keep working
+S1186  Rahul Selvam         CS         Avg= 65.0 Grade=C  -> Keep working
+S1328  Suresh Pillai        IT         Avg= 54.4 Grade=D  -> Keep working
+S1420  Janani Krishnan      CS         Avg= 44.0 Grade=E  -> Keep working
+
+======================================================================
+PART 3 & 7 - Saving outputs
+======================================================================
+[OK] Saved cleaned data -> /home/claude/Student_Performance_Analyzer/output/cleaned_students.csv
+[OK] Saved summary -> /home/claude/Student_Performance_Analyzer/output/summary.json
+[OK] Saved dashboard -> /home/claude/Student_Performance_Analyzer/output/dashboard.png
+[OK] Saved correlation chart -> /home/claude/Student_Performance_Analyzer/output/correlation_heatmap.png
+[OK] Saved one-page report -> /home/claude/Student_Performance_Analyzer/output/project_report.png
+
+======================================================================
+DONE - check the output/ folder
+======================================================================
