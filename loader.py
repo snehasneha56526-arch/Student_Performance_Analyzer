@@ -61,17 +61,29 @@ def clean_data(df):
 
     # 2. text columns: remove spaces, fix case
     df["Name"] = df["Name"].str.strip().str.title()
-    df["Gender"] = df["Gender"].str.strip().str.title()
+    df["Gender"] = df["Gender"].replace("", pd.NA).str.strip().str.title()
     log["gender_missing_set_to_Unknown"] = int(df["Gender"].isna().sum())
     df["Gender"] = df["Gender"].fillna("Unknown")
+    df["Parental_Education"] = df["Parental_Education"].replace("", pd.NA).str.strip()
     log["parental_education_missing_set_to_Unknown"] = int(df["Parental_Education"].isna().sum())
     df["Parental_Education"] = df["Parental_Education"].fillna("Unknown")
-    df["Extracurricular"] = df["Extracurricular"].fillna("None")
+    df["Extracurricular"] = df["Extracurricular"].replace("", pd.NA).fillna("None")
 
     # 3. impossible values -> NaN (then filled with the median below)
+    bad_attendance = (df["Attendance_Pct"] < 0) | (df["Attendance_Pct"] > 100)
+    log["attendance_outliers_fixed"] = int(bad_attendance.sum())
+    df.loc[bad_attendance, "Attendance_Pct"] = float("nan")
+
     bad_hours = (df["Study_Hours_Per_Week"] < 0) | (df["Study_Hours_Per_Week"] > 60)
     log["study_hours_outliers_fixed"] = int(bad_hours.sum())
     df.loc[bad_hours, "Study_Hours_Per_Week"] = float("nan")
+
+    bad_marks = {}
+    for col in SUBJECTS:
+        mask = (df[col] < 0) | (df[col] > 100)
+        bad_marks[col] = int(mask.sum())
+        df.loc[mask, col] = float("nan")
+    log["subject_mark_outliers_fixed"] = bad_marks
 
     bad_stats = df["Statistics"] < 10          # e.g. 0 or 2 = data entry errors
     log["statistics_extreme_fixed"] = int(bad_stats.sum())

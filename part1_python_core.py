@@ -89,6 +89,9 @@ def menu(students):
             except ValueError:
                 print("Please enter a number.")
                 continue
+            if n <= 0:
+                print("Number of toppers must be greater than zero.")
+                continue
             ranked = sorted(students, key=lambda s: s["Average"], reverse=True)[:n]
             for rank, s in enumerate(ranked, start=1):
                 print(f"{rank}. {s['Name']:<20} {s['Department']:<10} {s['Average']:.2f}")
